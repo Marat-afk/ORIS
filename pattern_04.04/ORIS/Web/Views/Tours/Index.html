@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{Title}}</title>
+  <link rel="stylesheet" href="/content/site.css">
+</head>
+<body>
+  <div id="top"></div>
+
+  <header class="header">
+    <div class="header-top">
+      <span><a href="/tours">Горящие туры</a> · <a href="/about">О нас</a></span>
+      <span>Туристическое агентство</span>
+    </div>
+    <div class="header-main">
+      <div class="header-main-inner">
+        <div class="logo">{{AgencyName}}<div class="logo-sub">СПИСОК ТУРОВ</div></div>
+        <nav class="nav">
+          <a href="/tours">Список туров</a>
+          <a href="/tours/create">Создать тур</a>
+          <a href="/about">О нас</a>
+          <a href="#top">К началу</a>
+          <a href="#tours-list">К списку туров</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-layout">
+    <aside class="sidebar">
+      <h3>Фильтры</h3>
+      <div class="filter-block">
+        <label>Бюджет, ₽</label>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input type="number" placeholder="от" min="0" style="width:50%;">
+          <input type="number" placeholder="до" min="0" style="width:50%;">
+        </div>
+      </div>
+      <div class="filter-block">
+        <label>Поиск по названию</label>
+        <input type="text" placeholder="Название тура">
+      </div>
+      <div class="filter-block">
+        <label class="checkbox-row"><input type="checkbox"> Любое направление</label>
+      </div>
+      <button type="button" class="btn-apply">Применить параметры</button>
+    </aside>
+
+    <section id="tours-list" class="tours-list">
+      <h2>{{Title}}</h2>
+      {{for tour in Tours}}
+      <article class="card">
+        <div class="card-image">Фото</div>
+        <div class="card-body">
+          <h3 class="card-title"><a href="/tours/{{Id}}">{{Title}}</a></h3>
+          {{if CountryName}}
+          <p class="card-meta"><strong>Страна:</strong> {{CountryName}}</p>
+          {{end}}
+          <p class="card-description">{{Description}}</p>
+          <div class="card-actions">
+            <a href="/tours/{{Id}}/edit">Редактировать</a>
+            <button type="button" class="js-ajax-delete" data-tour-id="{{Id}}">Удалить</button>
+          </div>
+        </div>
+        <div class="card-price-block">
+          <span class="card-price">{{Price}} ₽</span>
+          <a href="/tours/{{Id}}" class="btn-primary">Подробнее</a>
+        </div>
+      </article>
+      {{end}}
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>О компании</h4>
+        <ul>
+          <li><a href="#top">О нас</a></li>
+          <li><a href="/tours">Туры</a></li>
+          <li><a href="/tours/create">Создать тур</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Туристам</h4>
+        <ul>
+          <li><a href="/tours">Список туров</a></li>
+          <li><a href="#top">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>{{AgencyName}}</h4>
+        <p style="margin:0;font-size:14px;opacity:0.85;">Сайт туристического агентства. Учебный проект.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © {{AgencyName}}
+    </div>
+  </footer>
+  <script src="/content/site.js"></script>
+</body>
+</html>

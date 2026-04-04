@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{Title}}</title>
+  <link rel="stylesheet" href="/content/site.css">
+</head>
+<body>
+  <div id="top"></div>
+
+  <header class="header">
+    <div class="header-top">
+      <span><a href="/tours">Горящие туры</a> · <a href="/about">О нас</a></span>
+      <span>Туристическое агентство</span>
+    </div>
+    <div class="header-main">
+      <div class="header-main-inner">
+        <div class="logo">{{AgencyName}}<div class="logo-sub">ЗАЯВКА НА ТУР</div></div>
+        <nav class="nav">
+          <a href="/tours">Список туров</a>
+          <a href="/tours/create">Создать тур</a>
+          <a href="/about">О нас</a>
+          <a href="/tours/{{Tour.Id}}">← К туру</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-layout">
+    <aside class="sidebar">
+      <h3>Тур</h3>
+      <p class="card-meta"><strong>{{Tour.Title}}</strong><br>{{Tour.Price}} ₽</p>
+    </aside>
+
+    <section class="tours-list">
+      <h2>{{Title}}</h2>
+      <p class="page-back"><a href="/tours/{{Tour.Id}}">← Назад к туру</a></p>
+
+      <article class="card card-form">
+        <div class="card-body">
+          <h3 class="card-title">Оставьте заявку</h3>
+          <p class="card-meta">Мы свяжемся с вами по указанным контактам.</p>
+
+          {{if Errors}}
+          <ul class="form-errors" aria-live="polite">
+            {{for e in Errors}}
+            <li>{{Message}}</li>
+            {{end}}
+          </ul>
+          {{end}}
+          <form method="post" action="/tours/{{Tour.Id}}/book" accept-charset="UTF-8" id="booking-form">
+            <div class="form-group">
+              <label class="form-label" for="ClientName">Ваше имя:</label>
+              <input type="text" id="ClientName" name="ClientName" class="form-control" value="{{ClientNameValue}}" required minlength="2" placeholder="Иван Иванов">
+              <span class="field-error" id="ClientName-error" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ClientEmail">E-mail:</label>
+              <input type="email" id="ClientEmail" name="ClientEmail" class="form-control" value="{{ClientEmailValue}}" required placeholder="ivan@example.com">
+              <span class="field-error" id="ClientEmail-error" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ClientPhone">Телефон:</label>
+              <input type="tel" id="ClientPhone" name="ClientPhone" class="form-control" value="{{ClientPhoneValue}}" required placeholder="+7 999 123-45-67">
+              <span class="field-error" id="ClientPhone-error" aria-live="polite"></span>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Отправить заявку</button>
+            </div>
+          </form>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>{{AgencyName}}</h4>
+        <p style="margin:0;font-size:14px;opacity:0.85;">Сайт туристического агентства. Учебный проект.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© {{AgencyName}}</div>
+  </footer>
+  <script src="/content/site.js"></script>
+</body>
+</html>

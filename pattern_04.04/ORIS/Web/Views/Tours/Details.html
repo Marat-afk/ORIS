@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{Title}}</title>
+  <link rel="stylesheet" href="/content/site.css">
+</head>
+<body>
+  <div id="top"></div>
+
+  <header class="header">
+    <div class="header-top">
+      <span><a href="/tours">Горящие туры</a> · <a href="/about">О нас</a></span>
+      <span>Туристическое агентство</span>
+    </div>
+    <div class="header-main">
+      <div class="header-main-inner">
+        <div class="logo">{{AgencyName}}<div class="logo-sub">ДЕТАЛИ ТУРА</div></div>
+        <nav class="nav">
+          <a href="/tours">Список туров</a>
+          <a href="/tours/create">Создать тур</a>
+          <a href="/about">О нас</a>
+          <a href="#top">К началу</a>
+          <a href="#tours-list">К списку туров</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-layout">
+    <aside class="sidebar">
+      <h3>Информация</h3>
+      <p class="card-meta">Подробное описание выбранного тура.</p>
+    </aside>
+
+    <section id="tours-list" class="tours-list">
+      <h2>{{Title}}</h2>
+      <p class="page-back"><a href="/tours">← Назад к списку туров</a></p>
+
+      <article class="card">
+        <div class="card-image">Фото</div>
+        <div class="card-body">
+          <h3 class="card-title">{{Title}}</h3>
+          {{if CountryName}}
+          <p class="card-meta"><strong>Страна:</strong> {{CountryName}}</p>
+          {{end}}
+          <p class="card-description">{{Description}}</p>
+          <div class="card-actions">
+            <a href="/tours/{{Id}}/edit">Редактировать</a>
+            <a href="/tours/{{Id}}/book" class="btn-primary">Оставить заявку</a>
+          </div>
+        </div>
+        <div class="card-price-block">
+          <span class="card-price">{{Price}} ₽</span>
+          <a href="/tours" class="btn-primary">Вернуться к списку</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>О компании</h4>
+        <ul>
+          <li><a href="#top">О нас</a></li>
+          <li><a href="/tours">Туры</a></li>
+          <li><a href="/tours/create">Создать тур</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Туристам</h4>
+        <ul>
+          <li><a href="/tours">Список туров</a></li>
+          <li><a href="#top">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>{{AgencyName}}</h4>
+        <p style="margin:0;font-size:14px;opacity:0.85;">Сайт туристического агентства. Учебный проект.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © {{AgencyName}}
+    </div>
+  </footer>
+  <script src="/content/site.js"></script>
+</body>
+</html>
