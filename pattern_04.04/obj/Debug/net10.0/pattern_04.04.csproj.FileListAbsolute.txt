@@ -1,0 +1,14 @@
+D:\ITIS\ORIS\pattern_04.04\bin\Debug\net10.0\pattern_04.04.exe
+D:\ITIS\ORIS\pattern_04.04\bin\Debug\net10.0\pattern_04.04.deps.json
+D:\ITIS\ORIS\pattern_04.04\bin\Debug\net10.0\pattern_04.04.runtimeconfig.json
+D:\ITIS\ORIS\pattern_04.04\bin\Debug\net10.0\pattern_04.04.dll
+D:\ITIS\ORIS\pattern_04.04\bin\Debug\net10.0\pattern_04.04.pdb
+D:\ITIS\ORIS\pattern_04.04\obj\Debug\net10.0\pattern_04.04.GeneratedMSBuildEditorConfig.editorconfig
+D:\ITIS\ORIS\pattern_04.04\obj\Debug\net10.0\pattern_04.04.AssemblyInfoInputs.cache
+D:\ITIS\ORIS\pattern_04.04\obj\Debug\net10.0\pattern_04.04.AssemblyInfo.cs
+D:\ITIS\ORIS\pattern_04.04\obj\Debug\net10.0\pattern_04.04.csproj.CoreCompileInputs.cache
+D:\ITIS\ORIS\pattern_04.04\obj\Debug\net10.0\pattern_04.04.dll
+D:\ITIS\ORIS\pattern_04.04\obj\Debug\net10.0\refint\pattern_04.04.dll
+D:\ITIS\ORIS\pattern_04.04\obj\Debug\net10.0\pattern_04.04.pdb
+D:\ITIS\ORIS\pattern_04.04\obj\Debug\net10.0\pattern_04.04.genruntimeconfig.cache
+D:\ITIS\ORIS\pattern_04.04\obj\Debug\net10.0\ref\pattern_04.04.dll
